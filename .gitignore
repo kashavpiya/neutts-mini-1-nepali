@@ -1,0 +1,11 @@
+*.gguf*
+*.wav
+*.mtv
+.cache/
+__pycache__/
+.venv/
+runtime-src/
+native-build/
+android-build/
+.env*
+.DS_Store

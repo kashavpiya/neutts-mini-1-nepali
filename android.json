@@ -1,0 +1,157 @@
+{
+  "label": "Samsung SM-A146U1, Android 15, ARM64",
+  "hashes": {
+    "voice": "148302d25484f27b6fbb76944208c3ed3b65edb27cdf6788ec4f1fc126da562d",
+    "amelia.mtv": "70269ae8443989c559e65ff56c9d2e30bc9dd5f64bd411f4cc375f782011a48e",
+    "neutts-backbone-q8_0.gguf": "d7e8579de9e84c62dc4c6e86d95cdeba682a2dd7448af823d1fb267458d2457c",
+    "decoder.gguf": "3d08dd4dc9ba827b15aa14dc6e3f84bf5fee78d72f4e70ceb204090025bdc72d"
+  },
+  "sentences": [
+    "आज आकाश निलो छ।",
+    "हामीले बाटो सोध्यौँ र अगाडि बढ्यौँ।",
+    "मलाई आज धेरै निद्रा लागेको छ।",
+    "नयाँ बिरुवा रोपेर पानी हालौँ।",
+    "आफ्नो झोला लिनुहोस्।"
+  ],
+  "rows": [
+    {
+      "repeat": 1,
+      "prompt": 1,
+      "audio_s": 1.58,
+      "engine_ms": 562.0,
+      "wall_s": 1.088505,
+      "rss_KiB": 147040,
+      "wav_sha256": "fb1236849ed3397dc946d501478f24ada55edc4356bca72fa0d5cf993a8a5f18"
+    },
+    {
+      "repeat": 1,
+      "prompt": 2,
+      "audio_s": 3.02,
+      "engine_ms": 891.0,
+      "wall_s": 1.411773,
+      "rss_KiB": 150724,
+      "wav_sha256": "d7479eb845d32fd4335918d360d6450c277440e57b48ff08d13c5d7444cb5f7c"
+    },
+    {
+      "repeat": 1,
+      "prompt": 3,
+      "audio_s": 2.7,
+      "engine_ms": 802.0,
+      "wall_s": 1.313344,
+      "rss_KiB": 149884,
+      "wav_sha256": "aaeebb7f9022fad3c8cf45dae1c7fbe34835e81a5ac1082e31c38d1ff329cd76"
+    },
+    {
+      "repeat": 1,
+      "prompt": 4,
+      "audio_s": 2.06,
+      "engine_ms": 667.0,
+      "wall_s": 1.17213,
+      "rss_KiB": 148440,
+      "wav_sha256": "82e932bcf7f1ee0a50aaf0ee30fcf75a2ac03c0210863721f2073901c50af3cc"
+    },
+    {
+      "repeat": 1,
+      "prompt": 5,
+      "audio_s": 1.5,
+      "engine_ms": 537.0,
+      "wall_s": 1.048775,
+      "rss_KiB": 146868,
+      "wav_sha256": "eb94e3ddf4e791ea0e60fdce7ac8acfd376bd25abb32680de34b43a74f3088a9"
+    },
+    {
+      "repeat": 2,
+      "prompt": 1,
+      "audio_s": 1.58,
+      "engine_ms": 551.0,
+      "wall_s": 1.054716,
+      "rss_KiB": 147148,
+      "wav_sha256": "fb1236849ed3397dc946d501478f24ada55edc4356bca72fa0d5cf993a8a5f18"
+    },
+    {
+      "repeat": 2,
+      "prompt": 2,
+      "audio_s": 3.02,
+      "engine_ms": 894.0,
+      "wall_s": 1.396007,
+      "rss_KiB": 150396,
+      "wav_sha256": "d7479eb845d32fd4335918d360d6450c277440e57b48ff08d13c5d7444cb5f7c"
+    },
+    {
+      "repeat": 2,
+      "prompt": 3,
+      "audio_s": 2.7,
+      "engine_ms": 800.0,
+      "wall_s": 1.321193,
+      "rss_KiB": 149776,
+      "wav_sha256": "aaeebb7f9022fad3c8cf45dae1c7fbe34835e81a5ac1082e31c38d1ff329cd76"
+    },
+    {
+      "repeat": 2,
+      "prompt": 4,
+      "audio_s": 2.06,
+      "engine_ms": 664.0,
+      "wall_s": 1.174008,
+      "rss_KiB": 148572,
+      "wav_sha256": "82e932bcf7f1ee0a50aaf0ee30fcf75a2ac03c0210863721f2073901c50af3cc"
+    },
+    {
+      "repeat": 2,
+      "prompt": 5,
+      "audio_s": 1.5,
+      "engine_ms": 527.0,
+      "wall_s": 1.04006,
+      "rss_KiB": 146888,
+      "wav_sha256": "eb94e3ddf4e791ea0e60fdce7ac8acfd376bd25abb32680de34b43a74f3088a9"
+    },
+    {
+      "repeat": 3,
+      "prompt": 1,
+      "audio_s": 1.58,
+      "engine_ms": 553.0,
+      "wall_s": 1.065638,
+      "rss_KiB": 147076,
+      "wav_sha256": "fb1236849ed3397dc946d501478f24ada55edc4356bca72fa0d5cf993a8a5f18"
+    },
+    {
+      "repeat": 3,
+      "prompt": 2,
+      "audio_s": 3.02,
+      "engine_ms": 897.0,
+      "wall_s": 1.406948,
+      "rss_KiB": 150352,
+      "wav_sha256": "d7479eb845d32fd4335918d360d6450c277440e57b48ff08d13c5d7444cb5f7c"
+    },
+    {
+      "repeat": 3,
+      "prompt": 3,
+      "audio_s": 2.7,
+      "engine_ms": 812.0,
+      "wall_s": 1.312843,
+      "rss_KiB": 149692,
+      "wav_sha256": "aaeebb7f9022fad3c8cf45dae1c7fbe34835e81a5ac1082e31c38d1ff329cd76"
+    },
+    {
+      "repeat": 3,
+      "prompt": 4,
+      "audio_s": 2.06,
+      "engine_ms": 667.0,
+      "wall_s": 1.188872,
+      "rss_KiB": 148692,
+      "wav_sha256": "82e932bcf7f1ee0a50aaf0ee30fcf75a2ac03c0210863721f2073901c50af3cc"
+    },
+    {
+      "repeat": 3,
+      "prompt": 5,
+      "audio_s": 1.5,
+      "engine_ms": 533.0,
+      "wall_s": 1.039883,
+      "rss_KiB": 147048,
+      "wav_sha256": "eb94e3ddf4e791ea0e60fdce7ac8acfd376bd25abb32680de34b43a74f3088a9"
+    }
+  ],
+  "audio_s": 32.58,
+  "engine_rtf": 0.3178944137507673,
+  "wall_rtf": 0.5535511049723757,
+  "median_wall_s": 1.174008
+}

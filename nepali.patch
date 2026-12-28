@@ -1,0 +1,145 @@
+diff --git a/runtime/cmake/normaliser.cmake b/runtime/cmake/normaliser.cmake
+index 542ac88..ae656ae 100644
+--- a/runtime/cmake/normaliser.cmake
++++ b/runtime/cmake/normaliser.cmake
+@@ -1,3 +1,4 @@
++# Modified by Kashav Piya for Nepali RC2 language support.
+ # The text front-end: written-out numbers, dates and symbols for each language, and the Chinese G2P.
+ # Its data (acronym lists, zh_g2p.bin) is read at run time from the folder neutts_options.data_dir names;
+ # the build puts a copy in <build>/neutts-data.
+@@ -45,7 +46,7 @@ neutts_normaliser_target(neutts_norm_frontend
+     ${N}/src/frontend/py_unicode.cpp)
+ 
+ neutts_normaliser_target(neutts_norm_light ${N}/src/base/light.cpp ${N}/src/light/registry.cpp
+-    ${N}/src/italian/normalise.cpp)
++    ${N}/src/italian/normalise.cpp ${N}/src/nepali/normalise.cpp)
+ target_link_libraries(neutts_norm_light PUBLIC neutts_norm_base neutts_norm_num2words PRIVATE neutts_norm_frontend)
+ 
+ set(NEUTTS_LANGS english french german spanish portuguese korean)
+diff --git a/runtime/src/neutts.cpp b/runtime/src/neutts.cpp
+index fde2c43..6b2783a 100644
+--- a/runtime/src/neutts.cpp
++++ b/runtime/src/neutts.cpp
+@@ -1,3 +1,4 @@
++// Modified by Kashav Piya for Nepali RC2 language support.
+ #include "neutts.h"
+ 
+ #include "neutts_mini.h"
+@@ -101,7 +102,7 @@ std::unique_ptr<normaliser::Normaliser> make_normaliser(const std::string & iso,
+     if (iso == "es") return std::make_unique<spanish::SpanishNormaliser>();
+     if (iso == "pt") return std::make_unique<portuguese::PortugueseNormaliser>();
+     if (iso == "ko") return std::make_unique<korean::KoreanNormaliser>();
+-    if (iso == "it") return light::MakeNormaliser("it");
++    if (iso == "it" || iso == "ne") return light::MakeNormaliser(iso);
+ #ifdef NEUTTS_HAVE_CHINESE
+     if (iso == "zh") return std::make_unique<chinese::ChineseNormaliser>();
+ #endif
+@@ -112,7 +113,7 @@ std::unique_ptr<normaliser::Normaliser> make_normaliser(const std::string & iso,
+ }
+ 
+ bool front_end_has(const std::string & iso) {
+-    static const char * const langs[] = {"en", "fr", "de", "es", "pt", "ko", "it",
++    static const char * const langs[] = {"en", "fr", "de", "es", "pt", "ko", "it", "ne",
+ #ifdef NEUTTS_HAVE_CHINESE
+                                          "zh",
+ #endif
+diff --git a/runtime/src/runtime/text/include/normaliser/nepali/normalise.h b/runtime/src/runtime/text/include/normaliser/nepali/normalise.h
+new file mode 100644
+index 0000000..c918852
+--- /dev/null
++++ b/runtime/src/runtime/text/include/normaliser/nepali/normalise.h
+@@ -0,0 +1,9 @@
++// Modified by Kashav Piya for Nepali RC2 language support.
++#pragma once
++#include "normaliser/base/LightNormaliser.h"
++namespace normaliser::nepali {
++class NepaliNormaliser final : public LightNormaliser {
++ public:
++  std::string operator()(const std::string& input) const override;
++};
++}
+diff --git a/runtime/src/runtime/text/src/light/languages.def b/runtime/src/runtime/text/src/light/languages.def
+index bc8d5cc..6347465 100644
+--- a/runtime/src/runtime/text/src/light/languages.def
++++ b/runtime/src/runtime/text/src/light/languages.def
+@@ -1 +1,3 @@
++// Modified by Kashav Piya for Nepali RC2 language support.
+ NORMALISER_LIGHT_LANGUAGE(it, Italian, italian)
++NORMALISER_LIGHT_LANGUAGE(ne, Nepali, nepali)
+diff --git a/runtime/src/runtime/text/src/nepali/normalise.cpp b/runtime/src/runtime/text/src/nepali/normalise.cpp
+new file mode 100644
+index 0000000..50e16d4
+--- /dev/null
++++ b/runtime/src/runtime/text/src/nepali/normalise.cpp
+@@ -0,0 +1,71 @@
++// Modified by Kashav Piya for Nepali RC2 language support.
++#include "normaliser/nepali/normalise.h"
++#include <regex>
++#include <sstream>
++#include <vector>
++namespace {
++using std::string;
++const std::vector<string> words=[]{
++  std::istringstream s(
++    "शून्य एक दुई तीन चार पाँच छ सात आठ नौ "
++    "दस एघार बाह्र तेह्र चौध पन्ध्र सोह्र सत्र अठार उन्नाइस "
++    "बीस एक्काइस बाइस तेइस चौबीस पच्चीस छब्बीस सत्ताइस अट्ठाइस उनन्तीस "
++    "तीस एकतीस बत्तीस तेत्तीस चौँतीस पैँतीस छत्तीस सैँतीस अठतीस उनन्चालीस "
++    "चालीस एकचालीस बयालीस त्रिचालीस चवालीस पैँतालीस छयालीस सतचालीस अठचालीस उनन्चास "
++    "पचास एकाउन्न बाउन्न त्रिपन्न चौवन्न पचपन्न छपन्न सन्ताउन्न अन्ठाउन्न उनन्साठी "
++    "साठी एकसट्ठी बयसट्ठी त्रिसट्ठी चौसट्ठी पैँसट्ठी छैसट्ठी सतसट्ठी अठसट्ठी उनन्सत्तरी "
++    "सत्तरी एकहत्तर बहत्तर त्रिहत्तर चौहत्तर पचहत्तर छयहत्तर सतहत्तर अठहत्तर उनासी "
++    "असी एकासी बयासी त्रियासी चौरासी पचासी छयासी सतासी अठासी उनान्नब्बे "
++    "नब्बे एकानब्बे बयानब्बे त्रियानब्बे चौरानब्बे पन्चानब्बे छयानब्बे सन्तानब्बे अन्ठानब्बे उनान्सय");
++  std::vector<string> v;
++  for(string w;s>>w;)v.push_back(w);
++  return v;
++}();
++string cardinal(int n){
++  if(n<100)return words.at(n);
++  int scale=n>=100000?100000:n>=1000?1000:100;
++  string label=scale==100000?" लाख":scale==1000?" हजार":" सय";
++  return cardinal(n/scale)+label+(n%scale?" "+cardinal(n%scale):"");
++}
++string digits(const string& s){
++  string result;
++  for(char c:s)result+=(result.empty()?"":" ")+words.at(c-'0');
++  return result;
++}
++}
++namespace normaliser::nepali {
++std::string NepaliNormaliser::operator()(const std::string& input) const {
++  auto u=icu::UnicodeString::fromUTF8(input);
++  for(int i=0;i<u.length();i++){
++    auto c=u.charAt(i);
++    if(c>=0x966 && c<=0x96f)u.setCharAt(i,'0'+c-0x966);
++  }
++  u.findAndReplace(u"\u200d",u"").findAndReplace(u"\u200c",u"");
++  u.findAndReplace(u"।",u" ").findAndReplace(u"डा.",u"डाक्टर ").findAndReplace(u"कि.मि.",u"किलोमिटर ");
++  string s,out;
++  u.toUTF8String(s);
++  static const std::regex pattern(R"(((?:रु|रू|Rs)\.?\s*)?([0-9]+)(?:\.([0-9]+))?(\s*%)?)");
++  std::smatch m;
++  auto start=s.cbegin();
++  while(std::regex_search(start,s.cend(),m,pattern)){
++    out+=m.prefix().str()+" ";
++    string num=m[2].str();
++    out+=(num.size()>7 || (num.size()>1 && num[0]=='0'))?digits(num):cardinal(std::stoi(num));
++    if(m[3].matched)out+=" दशमलव "+digits(m[3].str());
++    if(m[1].matched)out+=" रुपैयाँ";
++    if(m[4].matched)out+=" प्रतिशत";
++    out+=" ";
++    start=m[0].second;
++  }
++  out.append(start,s.cend());
++  std::istringstream parts(out);
++  string result;
++  for(string w;parts>>w;)result+=(result.empty()?"":" ")+w;
++  return result;
++}
++}
++namespace normaliser::light {
++std::unique_ptr<Normaliser> MakeNepaliNormaliser(){
++  return std::make_unique<nepali::NepaliNormaliser>();
++}
++}

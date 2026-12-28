@@ -1,0 +1,157 @@
+{
+  "label": "Apple M5 Pro, 24 GiB, macOS 27.3.1",
+  "hashes": {
+    "voice": "4e24b2f9f72fe29080911ace19b00a59d357cc01735fb299de729a6e646c2c6a",
+    "amelia.mtv": "70269ae8443989c559e65ff56c9d2e30bc9dd5f64bd411f4cc375f782011a48e",
+    "neutts-backbone-q8_0.gguf": "d7e8579de9e84c62dc4c6e86d95cdeba682a2dd7448af823d1fb267458d2457c",
+    "decoder.gguf": "3d08dd4dc9ba827b15aa14dc6e3f84bf5fee78d72f4e70ceb204090025bdc72d"
+  },
+  "sentences": [
+    "आज आकाश निलो छ।",
+    "हामीले बाटो सोध्यौँ र अगाडि बढ्यौँ।",
+    "मलाई आज धेरै निद्रा लागेको छ।",
+    "नयाँ बिरुवा रोपेर पानी हालौँ।",
+    "आफ्नो झोला लिनुहोस्।"
+  ],
+  "rows": [
+    {
+      "repeat": 1,
+      "prompt": 1,
+      "audio_s": 1.58,
+      "engine_ms": 51.0,
+      "wall_s": 0.309698,
+      "rss_KiB": null,
+      "wav_sha256": "1f76fee252491b41a3d6354317aa0e17d0c657ddfc74bca0311e3d3a836c4547"
+    },
+    {
+      "repeat": 1,
+      "prompt": 2,
+      "audio_s": 2.54,
+      "engine_ms": 73.0,
+      "wall_s": 0.16985,
+      "rss_KiB": null,
+      "wav_sha256": "d8c9145ba909733cbe167470e51999195ac1015ca9777dcee7922eb8c3939c87"
+    },
+    {
+      "repeat": 1,
+      "prompt": 3,
+      "audio_s": 2.7,
+      "engine_ms": 71.0,
+      "wall_s": 0.167244,
+      "rss_KiB": null,
+      "wav_sha256": "77933db1287744d9b0395bb1a919e68a344683c1b219ad6562736923ca05c82e"
+    },
+    {
+      "repeat": 1,
+      "prompt": 4,
+      "audio_s": 1.98,
+      "engine_ms": 61.0,
+      "wall_s": 0.158548,
+      "rss_KiB": null,
+      "wav_sha256": "4c0060dd540cb431198a1da75c9942f97000ca7afd35cc84891b14f0f1831146"
+    },
+    {
+      "repeat": 1,
+      "prompt": 5,
+      "audio_s": 1.5,
+      "engine_ms": 48.0,
+      "wall_s": 0.145727,
+      "rss_KiB": null,
+      "wav_sha256": "01f1f00f8e7dc6352beab22fca79843835b76d0bdf0989a16545af291455de5c"
+    },
+    {
+      "repeat": 2,
+      "prompt": 1,
+      "audio_s": 1.58,
+      "engine_ms": 51.0,
+      "wall_s": 0.147274,
+      "rss_KiB": null,
+      "wav_sha256": "1f76fee252491b41a3d6354317aa0e17d0c657ddfc74bca0311e3d3a836c4547"
+    },
+    {
+      "repeat": 2,
+      "prompt": 2,
+      "audio_s": 2.54,
+      "engine_ms": 74.0,
+      "wall_s": 0.170696,
+      "rss_KiB": null,
+      "wav_sha256": "d8c9145ba909733cbe167470e51999195ac1015ca9777dcee7922eb8c3939c87"
+    },
+    {
+      "repeat": 2,
+      "prompt": 3,
+      "audio_s": 2.7,
+      "engine_ms": 73.0,
+      "wall_s": 0.170438,
+      "rss_KiB": null,
+      "wav_sha256": "77933db1287744d9b0395bb1a919e68a344683c1b219ad6562736923ca05c82e"
+    },
+    {
+      "repeat": 2,
+      "prompt": 4,
+      "audio_s": 1.98,
+      "engine_ms": 61.0,
+      "wall_s": 0.159428,
+      "rss_KiB": null,
+      "wav_sha256": "4c0060dd540cb431198a1da75c9942f97000ca7afd35cc84891b14f0f1831146"
+    },
+    {
+      "repeat": 2,
+      "prompt": 5,
+      "audio_s": 1.5,
+      "engine_ms": 47.0,
+      "wall_s": 0.144733,
+      "rss_KiB": null,
+      "wav_sha256": "01f1f00f8e7dc6352beab22fca79843835b76d0bdf0989a16545af291455de5c"
+    },
+    {
+      "repeat": 3,
+      "prompt": 1,
+      "audio_s": 1.58,
+      "engine_ms": 52.0,
+      "wall_s": 0.149704,
+      "rss_KiB": null,
+      "wav_sha256": "1f76fee252491b41a3d6354317aa0e17d0c657ddfc74bca0311e3d3a836c4547"
+    },
+    {
+      "repeat": 3,
+      "prompt": 2,
+      "audio_s": 2.54,
+      "engine_ms": 76.0,
+      "wall_s": 0.175656,
+      "rss_KiB": null,
+      "wav_sha256": "d8c9145ba909733cbe167470e51999195ac1015ca9777dcee7922eb8c3939c87"
+    },
+    {
+      "repeat": 3,
+      "prompt": 3,
+      "audio_s": 2.7,
+      "engine_ms": 70.0,
+      "wall_s": 0.168939,
+      "rss_KiB": null,
+      "wav_sha256": "77933db1287744d9b0395bb1a919e68a344683c1b219ad6562736923ca05c82e"
+    },
+    {
+      "repeat": 3,
+      "prompt": 4,
+      "audio_s": 1.98,
+      "engine_ms": 62.0,
+      "wall_s": 0.161156,
+      "rss_KiB": null,
+      "wav_sha256": "4c0060dd540cb431198a1da75c9942f97000ca7afd35cc84891b14f0f1831146"
+    },
+    {
+      "repeat": 3,
+      "prompt": 5,
+      "audio_s": 1.5,
+      "engine_ms": 49.0,
+      "wall_s": 0.147434,
+      "rss_KiB": null,
+      "wav_sha256": "01f1f00f8e7dc6352beab22fca79843835b76d0bdf0989a16545af291455de5c"
+    }
+  ],
+  "audio_s": 30.9,
+  "engine_rtf": 0.029741100323624595,
+  "wall_rtf": 0.08241181229773462,
+  "median_wall_s": 0.161156
+}
