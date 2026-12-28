@@ -17,7 +17,7 @@ The [MIT license for original tools](TOOLS-LICENSE.txt) covers Kashav Piya’s o
 
 ## Training tools
 
-Special thanks to **[Ekrem Çetinkaya (@ekremcet)](https://github.com/ekremcet)** for sharing his NeuTTS Mini 1 fine-tuning toolkit. His work on [Turkish speech synthesis](https://huggingface.co/ekremcet/neutts-mini-1-tr) made this adaptation possible. We used his alignment and packing scripts, PyTorch trainer and GGUF export tools. [MIT notice](licenses/Ekrem-MIT.txt). We started from Neuphonic’s weights.
+Special thanks to **[Ekrem Çetinkaya (@ekremcet)](https://huggingface.co/ekremcet)** for sharing his NeuTTS Mini 1 fine-tuning toolkit. His work on [Turkish speech synthesis](https://huggingface.co/ekremcet/neutts-mini-1-tr) made this adaptation possible. We used his alignment and packing scripts, PyTorch trainer and GGUF export tools. [MIT notice](licenses/Ekrem-MIT.txt). We started from Neuphonic’s weights.
 
 Alignment used uroman and [Meta MMS_FA](https://docs.pytorch.org/audio/stable/generated/torchaudio.pipelines.MMS_FA.html), Pratap et al. (2023), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Screening and evaluation used [Kiran Pantha’s Nepali XLS-R](https://huggingface.co/kiranpantha/wav2vec2-large-xls-r-300m-nepali/tree/f97b638611d607e6940572a0f4e625c0ac10bece), tagged Apache 2.0. Neither model nor alignment data is distributed here. Review their terms separately before replicating training.
 

@@ -33,4 +33,4 @@ RC3 updates बढ्यौँ and word-final पक्व. Listen for clipped o
 
 Kashav Piya modified the vocabulary, embeddings and backbone for Nepali. The weights and runtime are subject to the [NeuTTS Open License v1.1](LICENSE), including commercial-use conditions. The [MIT grant](TOOLS-LICENSE.txt) covers only the original tools listed in [Attribution](ATTRIBUTION.md). The dictionary, datasets and third-party components have separate terms.
 
-Thanks to [Ekrem Çetinkaya](https://github.com/ekremcet) for sharing his fine-tuning tools, to Neuphonic and Google for the model and language resources, and to everyone who reviewed the Nepali speech.
+Thanks to [Ekrem Çetinkaya](https://huggingface.co/ekremcet) for sharing his fine-tuning tools, to Neuphonic and Google for the model and language resources, and to everyone who reviewed the Nepali speech.
